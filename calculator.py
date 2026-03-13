@@ -3,12 +3,16 @@ class Calculator:
     def calculate(expression: str):
         expectedOperations = ["+", "-", "*", "/", "^" ]
         currentOperation = None
+        numbers = ""
 
-        for operation in expectedOperations:
-            if operation in expression:
+        for operation in expression :
+            if operation in expectedOperations and len(numbers) != 0 and not currentOperation:
                 currentOperation = operation
-                break
-        parts = expression.split(currentOperation) if currentOperation else []
+                numbers += " "
+            else:
+                numbers += operation    
+            
+        numbers = numbers.split()
 
         actions = {
             "+": lambda x, y: x + y,
@@ -19,9 +23,9 @@ class Calculator:
         }
 
         try:
-            if currentOperation not in actions or len(parts) != 2:
+            if currentOperation not in actions or len(numbers) != 2:
                 return "Error: Invalid operation"
-            return actions[currentOperation](float(parts[0]), float(parts[1]))
+            return actions[currentOperation](float(numbers[0]), float(numbers[1]))
         except ValueError:
             return "Error: Invalid input."
         

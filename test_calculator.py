@@ -8,27 +8,31 @@ class TestCalculator(unittest.TestCase):
 
     def test_addition(self):
         assert Calculator.calculate("2+3") == 5
+        assert Calculator.calculate("2 + 3") == 5
+        assert Calculator.calculate("-2+3") == 1
+        assert Calculator.calculate("2+-3") == -1
+        assert Calculator.calculate("-2+-3") == -5
 
     def test_subtraction(self):
         assert Calculator.calculate("5-2") == 3
+        assert Calculator.calculate("5 - 2") == 3
+        assert Calculator.calculate("-5-2") == -7
+        assert Calculator.calculate("5--2") == 7
+        assert Calculator.calculate("-5--2") == -3
 
     def test_multiplication(self):
         assert Calculator.calculate("4*3") == 12
+        assert Calculator.calculate("4 * 3") == 12
+        assert Calculator.calculate("-4*3") == -12
+        assert Calculator.calculate("4*-3") == -12
+        assert Calculator.calculate("-4*-3") == 12
 
     def test_division(self):
         assert Calculator.calculate("10/2") == 5
-    
-    def test_addition_with_spaces(self):
-        assert Calculator.calculate("2 + 3") == 5
-
-    def test_subtraction_with_spaces(self):
-        assert Calculator.calculate("5 - 2") == 3
-
-    def test_multiplication_with_spaces(self):
-        assert Calculator.calculate("4 * 3") == 12
-
-    def test_division_with_spaces(self):
         assert Calculator.calculate("10 / 2") == 5
+        assert Calculator.calculate("-10/2") == -5
+        assert Calculator.calculate("10/-2") == -5
+        assert Calculator.calculate("-10/-2") == 5
 
     def test_exponentiation(self):
         assert Calculator.calculate("2^3") == 8
